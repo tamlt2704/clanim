@@ -1,0 +1,4 @@
+{:name        "geo"
+ :ns          clanim.plugin.geo
+ :description "Maps from GeoJSON: regions, lines and points, projections, highlighting and colour scales."
+ :example     demo.geo}

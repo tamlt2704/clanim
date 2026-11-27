@@ -1,0 +1,4 @@
+{:name        "physics"
+ :ns          clanim.plugin.physics
+ :description "Physics: bouncing balls with gravity and collisions, pendulums, springs, orbits."
+ :example     demo.physics}

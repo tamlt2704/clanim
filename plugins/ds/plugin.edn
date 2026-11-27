@@ -1,0 +1,4 @@
+{:name        "ds"
+ :ns          clanim.plugin.ds
+ :description "Data structures: array, stack, heap, tree and graph, with highlight, swap, push/pop, edges and weights."
+ :example     demo.ds}

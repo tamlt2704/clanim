@@ -1,0 +1,3 @@
+;; clanim data-structures plugin. Add it next to clanim in your deps.edn:
+;;   clanim/ds {:local/root "path/to/clanim/plugins/ds"}
+{:paths ["src"]}

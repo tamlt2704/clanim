@@ -1,0 +1,4 @@
+{:name        "chess"
+ :ns          clanim.plugin.chess
+ :description "Chess board, FEN positions and animated moves (with captures)."
+ :example     demo.chess}

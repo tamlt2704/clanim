@@ -1,0 +1,3 @@
+;; clanim map plugin. Add it next to clanim in your deps.edn:
+;;   clanim/geo {:local/root "path/to/clanim/plugins/geo"}
+{:paths ["src"]}

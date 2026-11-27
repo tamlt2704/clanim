@@ -1,0 +1,586 @@
+[
+ {
+  "name": "add",
+  "doc": "(add id m)\n\nShow a mobject instantly (Manim's self.add).\n\nExamples:\n  (add :grid (number-plane))"
+ },
+ {
+  "name": "add-sound",
+  "doc": "(add-sound src)  (add-sound src opts)\n\nStart a sound now and keep going (music): (add-sound \"theme.mp3\" {:volume 0.3 :loop true})."
+ },
+ {
+  "name": "align-to",
+  "doc": "(align-to m target d)\n\nLine m up with `target` on one side: (align-to m target :left)."
+ },
+ {
+  "name": "always",
+  "doc": "(always id f)\n\nRecompute mobject `id` every frame from the scene (Manim's always_redraw and\n  updaters): (always :line (fn [state t] (line ... ))). `t` is the scene time.\n  Return nil to hide it. Later `always` entries see earlier ones' results.\n\nExamples:\n  (always :label (fn [s _] (next-to (text \"P\") (get-in s [:mobs :d]) :up)))"
+ },
+ {
+  "name": "animation",
+  "doc": "(animation f)  (animation f opts)\n\nCustom animation from (fn [state alpha] state').\n\nExamples:\n  (play (animation (fn [state a] (assoc-in state [:mobs :c :opacity] (- 1 a)))))"
+ },
+ {
+  "name": "apply-function",
+  "doc": "(apply-function id f)\n\nBend a mobject through a point function (Manim's ApplyPointwiseFunction /\n  .animate.apply_function): every point p moves to (f p). Lines have many\n  points, so grids bend smoothly."
+ },
+ {
+  "name": "apply-wave",
+  "doc": "(apply-wave id)  (apply-wave id {:amplitude})\n\nA wave passes through a mobject from left to right (Manim's ApplyWave).\n\nExamples:\n  (play (apply-wave :eq))\n\nIn a script:\n  formula \"x^2\" as eq\n  wave eq"
+ },
+ {
+  "name": "arc",
+  "doc": "(arc)  (arc {:radius :start :angle})\n\nCircular arc (Manim's Arc): :radius 1, :start angle 0, :angle (the sweep,\n  counter-clockwise, default tau/4), centred on :at.\n\nExamples:\n  (arc {:radius 2 :start 0 :angle (/ tau 4) :color :orange})"
+ },
+ {
+  "name": "area",
+  "doc": "(area ax f [a b])  (area ax f [a b] {:bounded-by})\n\nShaded area under f between x = a and b, or between f and :bounded-by g\n  (Manim's get_area).\n\nExamples:\n  (area ax #(* % %) [1 3] {:color :blue})\n\n  (area ax f [0 2] {:bounded-by g})\n\nIn a script:\n  plot f(x) = x^2/4 + 1\n  area under f from 1 to 3"
+ },
+ {
+  "name": "arrange",
+  "doc": "(arrange ms)  (arrange ms d)  (arrange ms d {:buff :at})\n\nLay mobjects out in a row/column in direction d (default :right), `buff`\n  apart, centred on :at (default the origin). Takes a seq or a group.\n\nExamples:\n  (group (arrange [(circle) (square) (triangle)] :right {:buff 0.5}))\n\nIn a script:\n  circle as a\n  square as b\n  arrange a and b in a row gap 0.5"
+ },
+ {
+  "name": "arrow",
+  "doc": "(arrow from to)  (arrow from to {:tip :buff :double :color :stroke-width})\n\nArrow from `from` to `to` (Manim's Arrow). Options: :tip 0.3 (tip length),\n  :buff 0 (gap at both ends), :double true for a tip at each end, plus colours.\n\nExamples:\n  (arrow [-2 0] [2 1] {:color :yellow :tip 0.25})\n\nIn a script:\n  arrow from -2,0 to 2,1"
+ },
+ {
+  "name": "axes",
+  "doc": "(axes)  (axes {:x :y :z :color :tick :x-length :y-length :step :numbers})\n\nCoordinate axes with ticks, centred on the origin like Manim's Axes.\n  :x [-6 6] :y [-3.5 3.5] ranges; :z [-3 3] for 3D. :x-length / :y-length set\n  the drawn size (default 1 unit per step); :step [1 1] tick spacing;\n  :numbers true labels the ticks. Use `plot-on` and `c2p` to draw in its coordinates.\n\nExamples:\n  (axes {:x [-1 5] :y [0 6] :x-length 10 :y-length 5 :numbers true})\n\n  (let [ax (axes {:x [0 4] :y [0 16] :y-length 5})]\n    [(add :ax ax) (play (create :f (plot-on ax #(* % %))))])\n\nIn a script:\n  axes x from -1 to 5, y from 0 to 6"
+ },
+ {
+  "name": "axis-labels",
+  "doc": "(axis-labels ax)  (axis-labels ax x-label y-label)\n\nLabels at the ends of the axes (Manim's get_axis_labels). Labels are\n  mobjects or strings (rendered as LaTeX). Returns a group.\n\nExamples:\n  (axis-labels ax \"x\" \"f(x)\")\n\nIn a script:\n  axes x from 0 to 5, y from 0 to 5"
+ },
+ {
+  "name": "bar-chart",
+  "doc": "(bar-chart items)  (bar-chart items {:height :width :color})\n\nBars for [[label value] ...]; transform to new values.\n\nExamples:\n  (bar-chart [[\"A\" 3] [\"B\" 5] [\"C\" 2]])\n\n  (play (transform :bc (bar-chart [[\"A\" 6] [\"B\" 1] [\"C\" 4]])))\n\nIn a script:\n  bar chart A 3, B 5, C 2 as bc\n  change bc to A 6, B 1, C 4"
+ },
+ {
+  "name": "bbox",
+  "doc": "(bbox m)\n\n[[x0 y0] [x1 y1]] of a mobject in scene coordinates."
+ },
+ {
+  "name": "bench!",
+  "doc": "(bench!)  (bench! all?)\n\nTime each frame of the scene(s): (bench!) or (bench! true) for all."
+ },
+ {
+  "name": "brace",
+  "doc": "(brace m)  (brace m side)  (brace m side opts)\n\nA brace along one side of a mobject's bounding box: :down (default), :up,\n  :left or :right (Manim's Brace).\n\nExamples:\n  (brace (square {:side 2}) :down)\n\nIn a script:\n  square as sq\n  brace sq below \"side\""
+ },
+ {
+  "name": "brace-between",
+  "doc": "(brace-between p q)  (brace-between p q {:buff})\n\nA curly brace from p to q, its tip pointing to the left of the direction\n  p -> q (counter-clockwise). Remembers its tip for `brace-label`."
+ },
+ {
+  "name": "brace-label",
+  "doc": "(brace-label b label)  (brace-label b label {:buff})\n\nPut a label (a mobject or a string, turned into text) at a brace's tip.\n\nExamples:\n  (let [b (brace sq :down)] [(add :b b) (play (write :l (brace-label b \"width\")))])"
+ },
+ {
+  "name": "brand",
+  "doc": "(brand sc {:intro :outro :watermark})\n\nIntro, outro and watermark around a scene: (brand lesson {:intro i :outro o :watermark \"text\"}).\n\nExamples:\n  (brand lesson {:intro intro-scene :outro outro-scene :watermark \"My channel\"})\n\nIn a script:\n  watermark \"My channel\""
+ },
+ {
+  "name": "c2p",
+  "doc": "(c2p ax [x y z])\n\nCoordinates [x y] on axes `ax` -> scene point (Manim's coords_to_point).\n\nExamples:\n  (dot {:at (c2p ax [2 4])})"
+ },
+ {
+  "name": "camera-id",
+  "doc": "Pass to `always` to recompute the camera every frame (Manim's camera updaters)."
+ },
+ {
+  "name": "camera-view",
+  "doc": "(camera-view id {:border :label})\n\nSteps that add a camera view with a border and an optional label.\n  Options: :display [cx cy w h] (see screen-rect), :camera {...},\n  :border colour (default :white, false for none), :label text,\n  :background colour (default: the scene's)."
+ },
+ {
+  "name": "center",
+  "doc": "(center m)\n\n"
+ },
+ {
+  "name": "centered-at",
+  "doc": "(centered-at m p)\n\nMove m so its bounding-box centre is at p (Manim's move_to).\n\nExamples:\n  (centered-at (square) [2 1])"
+ },
+ {
+  "name": "circle",
+  "doc": "(circle)  (circle {:radius})\n\nA circle, :radius 1, centred on :at. Options: :color :fill-opacity :stroke-width :at.\n\nExamples:\n  (circle)\n\n  (circle {:radius 1.5 :color :blue :fill-opacity 0.5 :at [-2 1]})\n\n  (play (create :c (circle {:radius 2})))\n\nIn a script:\n  circle radius 1.5 blue filled at -2, 1 as c"
+ },
+ {
+  "name": "circumscribe",
+  "doc": "(circumscribe id)  (circumscribe id {:shape :color :buff})\n\nDraw a box (or {:shape :circle}) around a mobject, then fade it (Manim's Circumscribe).\n\nExamples:\n  (play (circumscribe :eq))\n\n  (play (circumscribe :c {:shape :circle}))\n\nIn a script:\n  formula \"x^2\" as eq\n  box eq"
+ },
+ {
+  "name": "code",
+  "doc": "(code src)  (code src {:language :font-size})\n\nA syntax-highlighted code block on a dark panel. Use `write` to type it on.\n  :language :clojure (default), :python, :kotlin, :java or :javascript.\n\nExamples:\n  (code \"(defn sq [x] (* x x))\" {:language :clojure})\n\n  (code \"def f(x):\\n    return x * 2\" {:language :python :font-size 24})\n\nIn a script:\n  code python as c:\n    def f(x):\n        return x * 2"
+ },
+ {
+  "name": "create",
+  "doc": "(create id)  (create id m)\n\nDraw progressively (Manim's Create). Curves trace their outline, then fill;\n  text types on; surfaces fade in. Pass `mob` to add it, or omit if already added.\n\nExamples:\n  (play (create :c (circle)))\n\n  (play (create :c))   ; one already added\n\nIn a script:\n  circle as c"
+ },
+ {
+  "name": "cube",
+  "doc": "(cube)  (cube {:side})\n\nA cube built on the sphere grid (each sphere point pushed out to the cube),\n  so it morphs cleanly with sphere/torus. Edges are slightly rounded.\n\nExamples:\n  (cube {:side 2 :color :teal})"
+ },
+ {
+  "name": "dashed-line",
+  "doc": "(dashed-line from to)  (dashed-line from to {:dash :gap})\n\nA dashed line (Manim's DashedLine): :dash length 0.1, :gap 0.08.\n\nExamples:\n  (dashed-line [-3 0] [3 0] {:color :grey})\n\nIn a script:\n  line from -3,0 to 3,0 dashed"
+ },
+ {
+  "name": "deg",
+  "doc": "(deg d)\n\nDegrees -> radians: (deg 45).\n\nExamples:\n  (rotate :c (deg 45))"
+ },
+ {
+  "name": "difference",
+  "doc": "(difference a b)  (difference a b opts)\n\n\n\nExamples:\n  (difference (square {:side 3}) (circle))"
+ },
+ {
+  "name": "dot",
+  "doc": "(dot)  (dot {:radius})\n\nA small filled circle, :radius 0.08: for points.\n\nExamples:\n  (dot {:at [1 2] :color :yellow :radius 0.1})\n\nIn a script:\n  dot at 1, 2 yellow"
+ },
+ {
+  "name": "double-arrow",
+  "doc": "(double-arrow from to)  (double-arrow from to opts)\n\n\n\nExamples:\n  (double-arrow [-2 0] [2 0])"
+ },
+ {
+  "name": "edge-point",
+  "doc": "(edge-point m d)\n\nPoint on the bounding box in direction d (:up -> top centre, :ur -> corner)."
+ },
+ {
+  "name": "ellipse",
+  "doc": "(ellipse)  (ellipse {:width :height})\n\nAn ellipse :width 2 by :height 1.\n\nExamples:\n  (ellipse {:width 4 :height 2 :color :teal})"
+ },
+ {
+  "name": "exclusion",
+  "doc": "(exclusion a b)  (exclusion a b opts)\n\n"
+ },
+ {
+  "name": "export!",
+  "doc": "(export!)  (export! opts)\n\nRender the whole scene to a video file and download it (plus .srt captions).\n  Each frame is drawn at its exact time t = i/fps and encoded (WebCodecs), so the\n  video is smooth however slow the computer; sound files and recorded narration\n  are mixed into it. Options: {:fps 60 :width 1920 :height 1080}. Browsers without\n  WebCodecs record the canvas in real time instead.\n\nExamples:\n  (export!)\n\n  (export! {:fps 30 :width 1280 :height 720})"
+ },
+ {
+  "name": "fade-in",
+  "doc": "(fade-in id m)  (fade-in id m {:shift})\n\nFade in. Optional {:shift [dx dy dz]} slides it in from that offset.\n\nExamples:\n  (play (fade-in :c (circle)))\n\n  (play (fade-in :c (circle) {:shift [0 1]}))   ; slides in\n\nIn a script:\n  circle fading"
+ },
+ {
+  "name": "fade-out",
+  "doc": "(fade-out id)  (fade-out id {:shift})\n\nFade out and remove. Optional {:shift [dx dy]} slides it away while fading.\n\nExamples:\n  (play (fade-out :c))\n\n  (play (fade-out :c {:shift [0 -1]}))\n\nIn a script:\n  circle as c\n  hide c"
+ },
+ {
+  "name": "flash",
+  "doc": "(flash target)  (flash target {:color :lines :radius :length})\n\nLines burst out from a point or a mobject's centre (Manim's Flash).\n\nExamples:\n  (play (flash :d))\n\nIn a script:\n  dot as d\n  flash d"
+ },
+ {
+  "name": "focus-on",
+  "doc": "(focus-on target)  (focus-on target {:color :opacity})\n\nA dim spotlight shrinks onto a point or mobject (Manim's FocusOn).\n\nExamples:\n  (play (focus-on :c))\n\nIn a script:\n  circle as c\n  focus c"
+ },
+ {
+  "name": "follow",
+  "doc": "(follow id target)\n\nKeep view `id`'s camera centred on mobject `target` every frame. Stop with\n  (stop-always id)."
+ },
+ {
+  "name": "fraction",
+  "doc": "(fraction n d)  (fraction n d {:style :radius :width :height :color})\n\nn of d parts filled: (fraction 3 4 {:style :pie}) or {:style :bar}.\n\nExamples:\n  (fraction 3 4)\n\n  (fraction 2 5 {:style :bar :width 5 :color :green})\n\nIn a script:\n  fraction 3/4\n\n  fraction 2/5 bar"
+ },
+ {
+  "name": "frame-size",
+  "doc": "(frame-size)\n\n[width height] of the current format."
+ },
+ {
+  "name": "graph",
+  "doc": "(graph f x0 x1)  (graph f x0 x1 opts)\n\nPlot y = (f x) for x in [x0, x1].\n\nExamples:\n  (graph #(js/Math.sin %) -6 6 {:color :yellow})\n\nIn a script:\n  plot y = sin(x)"
+ },
+ {
+  "name": "group",
+  "doc": "(group children)  (group children opts)\n\nTreat several mobjects as one (Manim's VGroup). Animations on the group\n  move, fade, colour or create all children together.\n\nExamples:\n  (group [(circle) (square {:at [2 0]})] {:color :teal})\n\nIn a script:\n  circle as a\n  square as b\n  group a and b as g"
+ },
+ {
+  "name": "grow-from-center",
+  "doc": "(grow-from-center id m)\n\nScale up from 0 (Manim's GrowFromCenter).\n\nExamples:\n  (play (grow-from-center :d (dot {:radius 0.2})))\n\nIn a script:\n  dot growing"
+ },
+ {
+  "name": "heart",
+  "doc": "(heart)  (heart {:size})\n\nA heart, :size 2 wide (the classic curve x = 16 sin^3 t, y = 13 cos t - 5 cos 2t\n  - 2 cos 3t - cos 4t). Options as for circle: :color :fill-opacity :at ...\n\nExamples:\n  (heart {:size 3 :color :red :fill-opacity 0.8})\n\n  (play (spin-in :h (heart {:fill-opacity 0.8})))\n\nIn a script:\n  heart red filled size 3 as h"
+ },
+ {
+  "name": "height",
+  "doc": "(height m)\n\n"
+ },
+ {
+  "name": "image",
+  "doc": "(image src)  (image src {:width :height})\n\nA picture on a flat rectangle (Manim's ImageMobject). It is a surface on the\n  same grid as the solids, so it can morph into a sphere, torus or cube.\n    (image \"textures/photo.jpg\" {:width 4 :height 3})\n\nExamples:\n  (image \"textures/planet.png\" {:width 4 :height 2})"
+ },
+ {
+  "name": "in-part",
+  "doc": "(in-part id i make)\n\nAnimate child i of group `id` on its own: (in-part :eq 2 #(fade-out %)).\n  `make` gets a temporary id to build the animation with."
+ },
+ {
+  "name": "indicate",
+  "doc": "(indicate id)  (indicate id {:color :scale-by})\n\nBriefly enlarge and highlight (Manim's Indicate).\n\nExamples:\n  (play (indicate :eq))\n\nIn a script:\n  formula \"x^2\" as eq\n  highlight eq"
+ },
+ {
+  "name": "intersection",
+  "doc": "(intersection a b)  (intersection a b opts)\n\n\n\nExamples:\n  (intersection (circle) (square {:at [1 0]}))"
+ },
+ {
+  "name": "join",
+  "doc": "(join & scenes)\n\nScenes one after another, the screen cleared between them.\n\nExamples:\n  (join part-1 part-2)"
+ },
+ {
+  "name": "lagged-start",
+  "doc": "(lagged-start anims)  (lagged-start anims {:lag-ratio})\n\nRun animations one after another with overlap (Manim's LaggedStart):\n  each starts when the previous is `lag-ratio` of the way through.\n\nExamples:\n  (play (lagged-start [(fade-in :a (dot)) (fade-in :b (dot {:at [1 0]}))] {:lag-ratio 0.3}))"
+ },
+ {
+  "name": "lerp",
+  "doc": "(lerp a b t)\n\n"
+ },
+ {
+  "name": "line",
+  "doc": "(line from to)  (line from to opts)\n\nA straight line from one point to another: (line [0 0] [3 2]).\n\nExamples:\n  (line [-2 0] [2 1] {:color :white})\n\nIn a script:\n  line from -2,0 to 2,1"
+ },
+ {
+  "name": "move-along-path",
+  "doc": "(move-along-path id path)\n\nMove along a curve (Manim's MoveAlongPath). `path` is a mobject or the id of one.\n\nExamples:\n  (play {:run-time 2} (move-along-path :d :ring))\n\nIn a script:\n  circle radius 2 as ring\n  dot at 2, 0 as d\n  move d along ring"
+ },
+ {
+  "name": "move-camera",
+  "doc": "(move-camera opts)\n\nAnimate the camera to {:phi :theta :zoom :center :fov}. A :projection\n  (:ortho or :persp) switches immediately at the start.\n\nExamples:\n  (play (move-camera {:phi (deg 60) :theta (deg 30) :zoom 1.5}))"
+ },
+ {
+  "name": "move-light",
+  "doc": "(move-light opts)\n\nAnimate the lights to new values (any of set-light's options):\n  (move-light {:ambient 0.1 :spot {:intensity 6 :pos [0 -1 8]}})."
+ },
+ {
+  "name": "move-to",
+  "doc": "(move-to id target)\n\n\n\nExamples:\n  (play (move-to :c [3 1]))\n\nIn a script:\n  circle as c\n  move c to 3, 1"
+ },
+ {
+  "name": "move-view",
+  "doc": "(move-view id {:display :camera})\n\nAnimate a view to new :display and/or :camera values (merged into its own)."
+ },
+ {
+  "name": "next-to",
+  "doc": "(next-to m target d)  (next-to m target d {:buff})\n\nPlace m beside `target` (a mobject or a point) in direction d, `buff` apart,\n  centred on the other axis (Manim's next_to).\n\nExamples:\n  (next-to (text \"label\") (dot) :up)"
+ },
+ {
+  "name": "number-line",
+  "doc": "(number-line)  (number-line {:x :length :step :numbers :color})\n\nA number line (c2p works on it): (number-line {:x [-5 5] :length 10 :step 1}).\n\nExamples:\n  (number-line {:x [0 10] :length 10 :step 1})\n\n  (let [nl (number-line {:x [0 10]})] [(add :nl nl) (play (grow-from-center :d (dot {:at (c2p nl [3 0])})))])\n\nIn a script:\n  number line from 0 to 10\n  dot at 3, 0"
+ },
+ {
+  "name": "number-plane",
+  "doc": "(number-plane)  (number-plane {:x :y :color})\n\nBackground grid with axes (Manim's NumberPlane).\n\nExamples:\n  (add :grid (number-plane))\n\nIn a script:\n  grid"
+ },
+ {
+  "name": "orbit-camera",
+  "doc": "(orbit-camera angle)\n\nSpin the camera around the z axis by `angle` (Manim's ambient rotation).\n\nExamples:\n  (play {:run-time 4} (orbit-camera (deg 90)))"
+ },
+ {
+  "name": "palette",
+  "doc": "Manim-like named colours."
+ },
+ {
+  "name": "parametric-curve",
+  "doc": "(parametric-curve f t0 t1)  (parametric-curve f t0 t1 opts)\n\nCurve through (f t) for t in [t0, t1]. f returns [x y] or [x y z].\n\nExamples:\n  (parametric-curve (fn [t] [(js/Math.cos t) (js/Math.sin (* 2 t))]) 0 tau {:color :teal})"
+ },
+ {
+  "name": "part",
+  "doc": "(part m i)\n\nChild i of a group, placed in scene coordinates (so bbox, next-to and\n  surrounding-rect work on it). For tex parts and group members."
+ },
+ {
+  "name": "path",
+  "doc": "(path pts)  (path pts opts)\n\nOpen path through the given points.\n\nExamples:\n  (path [[0 0] [1 1] [2 0] [3 1]] {:color :blue})"
+ },
+ {
+  "name": "pi",
+  "doc": ""
+ },
+ {
+  "name": "play",
+  "doc": "(play & args)\n\nRun animations in parallel. Optional first arg: {:run-time secs :rate kw-or-fn}.\n  A step-level :rate overrides each animation's own rate (like Manim).\n\nExamples:\n  (play (create :c (circle)))\n\n  (play {:run-time 2 :rate :linear} (shift :a [2 0]) (rotate :b tau))\n\nIn a script:\n  together:\n    circle as a\n    square at 3, 0"
+ },
+ {
+  "name": "plot-on",
+  "doc": "(plot-on ax f)  (plot-on ax f {:x-range})\n\nPlot y = (f x) in the coordinates of axes `ax` (Manim's axes.plot).\n  :x-range [x0 x1] defaults to the whole axis.\n\nExamples:\n  (plot-on ax #(* % %) {:x-range [0 3] :color :blue})\n\nIn a script:\n  axes x from 0 to 4, y from 0 to 16\n  plot f(x) = x^2"
+ },
+ {
+  "name": "plugin-aliases",
+  "doc": ""
+ },
+ {
+  "name": "plugins",
+  "doc": ""
+ },
+ {
+  "name": "point-at",
+  "doc": "(point-at {:points :closed :pos :scale :rot} p)\n\nWorld position at proportion p (0..1) along a curve mobject."
+ },
+ {
+  "name": "polygon",
+  "doc": "(polygon corners)  (polygon corners opts)\n\nClosed polygon through the given corners.\n\nExamples:\n  (polygon [[0 0] [4 0] [4 3]] {:color :blue :fill-opacity 0.5})\n\nIn a script:\n  polygon 0,0 4,0 4,3 filled"
+ },
+ {
+  "name": "pop-out-from",
+  "doc": "(pop-out-from zv)\n\nThe display collapsed onto the frame (the start of Manim's pop-out animation)."
+ },
+ {
+  "name": "rates",
+  "doc": ""
+ },
+ {
+  "name": "rectangle",
+  "doc": "(rectangle)  (rectangle {:width :height})\n\nA rectangle :width 4 by :height 2, centred on :at.\n\nExamples:\n  (rectangle {:width 4 :height 2 :at [0 -1]})\n\nIn a script:\n  rectangle width 4 height 2"
+ },
+ {
+  "name": "register!",
+  "doc": "(register! name sc)\n\nAdd or replace a named scene. `defscene` calls this, so saving a file\n  updates the scene in place. The first registered scene is shown first."
+ },
+ {
+  "name": "register-plugin!",
+  "doc": "Called by a plugin namespace so its functions are also available in the\n  playground: (register-plugin! 'clanim.plugin.chess {'board board ...}).\n  Option {:alias 'phys} picks the short name (default: the last name part)."
+ },
+ {
+  "name": "regular-polygon",
+  "doc": "(regular-polygon n)  (regular-polygon n {:radius})\n\nA regular polygon with n corners (one at the top), :radius 1 to the corners.\n\nExamples:\n  (regular-polygon 6 {:radius 1.2 :color :pink :fill-opacity 0.6})"
+ },
+ {
+  "name": "remove-mob",
+  "doc": "(remove-mob id)\n\nRemove a mobject instantly (Manim's self.remove).\n\nExamples:\n  (remove-mob :c)"
+ },
+ {
+  "name": "replacement-transform",
+  "doc": "(replacement-transform from-id to-id target)\n\nMorph `from-id` into `target`, which then stays as `to-id` (Manim's\n  ReplacementTransform): afterwards `from-id` is gone and `to-id` is on screen.\n\nExamples:\n  (play (replacement-transform :a :b (square)))   ; :a is gone, :b is the square\n\nIn a script:\n  circle as a\n  replace a with square as b\n  hide b"
+ },
+ {
+  "name": "restart!",
+  "doc": "(restart!)\n\n"
+ },
+ {
+  "name": "rgb",
+  "doc": "(rgb c)\n\nColour from :blue, \"#58C4DD\" or [r g b].\n\nExamples:\n  (rgb :blue)\n\n  (rgb \"#58C4DD\")"
+ },
+ {
+  "name": "riemann-rects",
+  "doc": "(riemann-rects ax f)  (riemann-rects ax f {:x-range :dx})\n\nRiemann rectangles under f on axes `ax` (Manim's get_riemann_rectangles).\n  Options: :x-range [a b], :dx 0.1, :color, :fill-opacity.\n\nExamples:\n  (riemann-rects ax #(* % %) {:x-range [0 3] :dx 0.25})\n\nIn a script:\n  plot f(x) = x^2/4 + 1\n  rectangles under f from 0 to 4 width 0.5"
+ },
+ {
+  "name": "rotate",
+  "doc": "(rotate id angle)  (rotate id angle {:axis :about})\n\nRotate by `angle` radians. Default axis :z (in the screen plane);\n  {:axis :x} or :y to tip it in 3D. {:about [x y]} also swings the mobject\n  around that point (Manim's Rotating with about_point).\n\nExamples:\n  (play (rotate :c (/ tau 4)))\n\n  (play (rotate :c tau {:about [0 0]}))\n\nIn a script:\n  square as s\n  rotate s 90"
+ },
+ {
+  "name": "say",
+  "doc": "(say & args)\n\nSpeak a line and play animations on its [bracketed] words, in order\n  (ManimGX's self.say):\n    (say \"The derivative of [x squared] is [two x].\" (indicate :sq) (write :d (tex \"2x\")))\n  Each animation starts with the first of its words and lasts for them; the\n  line waits until it ends. Options as a first map: :audio :dur :rate :lang :voice :caption.\n\nExamples:\n  (say \"The derivative of [x squared] is [two x].\" (indicate :sq) (write :d (tex \"2x\")))\n\nIn a script:\n  say \"Hello there.\""
+ },
+ {
+  "name": "scale",
+  "doc": "(scale id k)\n\nMultiply the scale by k.\n\nExamples:\n  (play (scale :c 1.5))\n\nIn a script:\n  circle as c\n  scale c 1.5"
+ },
+ {
+  "name": "scene",
+  "doc": "(scene & steps)\n\nCompile steps into a scene. Steps may be nested in seqs and vectors to any\n  depth (e.g. from `for` or `let`); nils are ignored.\n\nExamples:\n  (scene (play (create :c (circle))) (wait 1) (play (fade-out :c)))\n\nIn a script:\n  title \"A whole scene\"\n  circle as c\n  wait 1\n  hide c"
+ },
+ {
+  "name": "screen-rect",
+  "doc": "(screen-rect where)\n\n[cx cy w h] for a part of the screen: :left :right :top :bottom halves,\n  :top-left :top-right :bottom-left :bottom-right quarters (with a margin),\n  or :full."
+ },
+ {
+  "name": "script",
+  "doc": "Turn a clanim script (plain text, see docs/script.md) into a scene:\n  (register! \"area\" (script \"axes\\nplot f(x) = x^2\\narea under f from 0 to 2\"))."
+ },
+ {
+  "name": "seek!",
+  "doc": "(seek! t)\n\nJump to time t (seconds) and pause.\n\nExamples:\n  (seek! 2.5)"
+ },
+ {
+  "name": "set-background",
+  "doc": "(set-background color)\n\nSet the background colour instantly.\n\nExamples:\n  (set-background \"#101820\")"
+ },
+ {
+  "name": "set-camera",
+  "doc": "(set-camera opts)\n\nSet the camera instantly (Manim's set_camera_orientation).\n\nExamples:\n  (set-camera {:phi (deg 70) :theta (deg -45) :projection :persp})"
+ },
+ {
+  "name": "set-color",
+  "doc": "(set-color id color)\n\n\n\nExamples:\n  (play (set-color :c :red))\n\nIn a script:\n  circle as c\n  color c red"
+ },
+ {
+  "name": "set-fill",
+  "doc": "(set-fill id color)  (set-fill id color {:opacity})\n\nChange only the fill colour (and optionally {:opacity o}), like Manim's set_fill.\n\nExamples:\n  (play (set-fill :c :yellow {:opacity 0.8}))"
+ },
+ {
+  "name": "set-format",
+  "doc": "(set-format fmt)\n\nMark the scene's format, :landscape (default), :vertical or :square: the player\n  frames it and export sizes the video to it. Build the scene's layout for it too\n  with (use-format! :vertical) before the scene.\n\nExamples:\n  (set-format :vertical)   ; with (use-format! :vertical) before the scene\n\nIn a script:\n  format vertical"
+ },
+ {
+  "name": "set-light",
+  "doc": "(set-light opts)\n\nSet the lights instantly: (set-light {:pos [0 0 -3]}).\n    :pos, :target     the main light shines from :pos towards :target (default [0 0 0])\n    :intensity        its brightness (default 2.2)\n    :ambient          light from everywhere (default 0.9)\n    :spot {:pos :target :intensity :angle}   a spotlight (off until :intensity > 0);\n                      a low :ambient and a spot on an object is a stage light."
+ },
+ {
+  "name": "set-value",
+  "doc": "(set-value id v)\n\n\n\nExamples:\n  (play (set-value :t 5))"
+ },
+ {
+  "name": "shift",
+  "doc": "(shift id offset)\n\n\n\nExamples:\n  (play (shift :c [2 0]))\n\nIn a script:\n  circle as c\n  move c by 2, 0"
+ },
+ {
+  "name": "shifted",
+  "doc": "(shifted m d)\n\n"
+ },
+ {
+  "name": "show!",
+  "doc": "(show! x)\n\nShow a scene: a registered name (\"intro\"), or a scene value from the REPL.\n\nExamples:\n  (show! \"hello\")\n\n  (show! (scene (play (create :c (circle)))))"
+ },
+ {
+  "name": "show-passing-flash",
+  "doc": "(show-passing-flash id)  (show-passing-flash id {:color :width})\n\nA bright piece of a curve travels along it (Manim's ShowPassingFlash).\n  :width is the piece's length as a fraction of the curve.\n\nExamples:\n  (play {:run-time 1.5} (show-passing-flash :graph))\n\nIn a script:\n  plot f(x) = sin(x)\n  sweep f"
+ },
+ {
+  "name": "sound",
+  "doc": "(sound src)  (sound src opts)\n\nA sound file to play with an animation: (play (fade-in :d (dot)) (sound \"click.wav\")).\n  Options: {:volume 0..1 :loop true}.\n\nExamples:\n  (play (fade-in :d (dot)) (sound \"click.wav\"))"
+ },
+ {
+  "name": "sphere",
+  "doc": "(sphere)  (sphere {:radius})\n\n\n\nExamples:\n  (sphere {:radius 1.5 :color :red})\n\n  [(set-camera {:phi (deg 70) :theta (deg -45) :projection :persp})\n   (play (create :s (sphere)))]"
+ },
+ {
+  "name": "spin-in",
+  "doc": "(spin-in id m)  (spin-in id m {:angle})\n\nGrow in from nothing while spinning (Manim's SpinInFromNothing).\n\nExamples:\n  (play (spin-in :s (star {:fill-opacity 0.6})))\n\nIn a script:\n  star spinning"
+ },
+ {
+  "name": "square",
+  "doc": "(square)  (square {:side})\n\nA square with sides :side 2 long.\n\nExamples:\n  (square {:side 2 :color :green :fill-opacity 0.4})\n\nIn a script:\n  square size 2 green filled"
+ },
+ {
+  "name": "star",
+  "doc": "(star)  (star {:n :outer :inner})\n\nA star with :n points (5), :outer radius 1 to the points and :inner radius 0.4\n  to the dips. Fill it with :fill-opacity, place it with :at.\n\nExamples:\n  (star)\n\n  (star {:n 5 :outer 2 :inner 0.8 :color :gold :fill-opacity 0.6})\n\n  (play (create :s (star {:n 6 :outer 1.5 :color :yellow :at [2 0]})))\n\nIn a script:\n  star size 3 gold filled as s\n\n  star spinning"
+ },
+ {
+  "name": "state-at",
+  "doc": "(state-at sc t)\n\nThe scene state {:mobs :camera ...} at time t (seconds).\n\nExamples:\n  (state-at my.scenes/hello 2.5)\n\n  (get-in (state-at my.scenes/hello 2.5) [:mobs :c :pos])"
+ },
+ {
+  "name": "stop-always",
+  "doc": "(stop-always id)\n\nStop recomputing `id`; it keeps its last state."
+ },
+ {
+  "name": "succession",
+  "doc": "(succession & anims)\n\nAnimations one after another, inside one play (Manim's Succession).\n\nExamples:\n  (play {:run-time 3} (succession (shift :c [2 0]) (scale :c 1.5) (set-color :c :red)))"
+ },
+ {
+  "name": "surface",
+  "doc": "(surface f)  (surface f {:u :v :res :flat :texture :unlit})\n\nParametric surface: (f u v) -> [x y z], u in :u [u0 u1], v in :v [v0 v1].\n  Options: :res [nu nv], :flat true for faceted shading, :texture (see ns doc),\n  :unlit true to ignore lights (images, flat colour), plus the common ones.\n\nExamples:\n  (surface (fn [u v] [(* 4 (- u 0.5)) (* 4 (- v 0.5)) (js/Math.sin (* 6 u))]) {:color :blue})"
+ },
+ {
+  "name": "surrounding-rect",
+  "doc": "(surrounding-rect m)  (surrounding-rect m {:buff})\n\nA rectangle around a mobject (Manim's SurroundingRectangle).\n\nExamples:\n  (play (create :box (surrounding-rect (tex \"x^2\") {:buff 0.2})))\n\nIn a script:\n  formula \"x^2\" as eq\n  box eq"
+ },
+ {
+  "name": "tau",
+  "doc": ""
+ },
+ {
+  "name": "tex",
+  "doc": "(tex s)  (tex s {:font-size :color})\n\nLaTeX formula, like Manim's MathTex: (tex \"x^2 + y^2 = r^2\").\n\nExamples:\n  (tex \"a^2 + b^2 = c^2\" {:font-size 72})\n\n  (tex [\"a^2\" \"+\" \"b^2\"])   ; parts: (part eq 2) is b^2\n\nIn a script:\n  formula \"a^2 + b^2 = c^2\" as eq"
+ },
+ {
+  "name": "tex-text",
+  "doc": "(tex-text s)  (tex-text s opts)\n\nText set by LaTeX, like Manim's Tex.\n\nExamples:\n  (tex-text \"This is \\\\LaTeX\")"
+ },
+ {
+  "name": "text",
+  "doc": "(text s)  (text s {:font-size :font})\n\nPlain text. Use `write` to type it on. \\n makes a new line.\n\nExamples:\n  (text \"Hello\" {:font-size 48 :at [0 2] :color :yellow})\n\n  (play (write :t (text \"Typed on\")))\n\nIn a script:\n  text \"Hello\" at top size 48 yellow"
+ },
+ {
+  "name": "title",
+  "doc": "A heading pinned to the top of the screen (stays put when the camera moves)."
+ },
+ {
+  "name": "to-corner",
+  "doc": "(to-corner m corner)  (to-corner m corner opts)\n\nPush m to a frame corner (:ul :ur :dl :dr).\n\nExamples:\n  (to-corner (text \"corner\") :ur)"
+ },
+ {
+  "name": "to-edge",
+  "doc": "(to-edge m d)  (to-edge m d {:buff})\n\nPush m to the frame edge in direction d, `buff` from it (Manim's to_edge).\n\nExamples:\n  (to-edge (text \"bottom\") :down)"
+ },
+ {
+  "name": "toggle!",
+  "doc": "(toggle!)\n\n"
+ },
+ {
+  "name": "torus",
+  "doc": "(torus)  (torus {:major :minor})\n\n\n\nExamples:\n  (torus {:radius 2 :tube 0.5 :color :purple})"
+ },
+ {
+  "name": "trace",
+  "doc": "(trace id target)  (trace id target opts)\n\nDraw the path a mobject moves along from now on (Manim's TracedPath):\n  (trace :path :dot {:color :yellow}). The path is computed from the scene, so\n  seeking still works.\n\nExamples:\n  (trace :path :d {:color :yellow})\n\nIn a script:\n  dot as d\n  trace d\n  move d to 3, 1"
+ },
+ {
+  "name": "tracker",
+  "doc": "(tracker v)\n\nA number you can animate and read, but that is not drawn.\n\nExamples:\n  (add :t (tracker 0))\n\n  [(add :t (tracker 0)) (always :d (fn [s _] (dot {:at [(value s :t) 0]}))) (play (set-value :t 3))]\n\nIn a script:\n  plot f(x) = x^2/4\n  dot on f at x = 0 as p\n  move p to x = 3"
+ },
+ {
+  "name": "transform",
+  "doc": "(transform id target)\n\nMorph mobject `id` into `target`: shape, colour, position, size.\n  Like Manim's Transform, `id` keeps its name and becomes the target.\n\nExamples:\n  (play (transform :c (square {:side 3 :color :green})))\n\nIn a script:\n  circle as c\n  change c to square size 3 green"
+ },
+ {
+  "name": "transform-matching",
+  "doc": "(transform-matching id target)\n\nTransform where same-shaped parts (an =, an x^2) move to their new place.\n\nExamples:\n  (play (transform-matching :eq (tex \"x = 2\")))\n\nIn a script:\n  formula \"x + 1 = 3\" as eq\n  change eq to \"x = 2\""
+ },
+ {
+  "name": "triangle",
+  "doc": "(triangle)  (triangle opts)\n\nAn equilateral triangle pointing up, :radius 1 to its corners.\n\nExamples:\n  (triangle {:radius 1.5 :color :yellow})\n\nIn a script:\n  triangle size 3 yellow"
+ },
+ {
+  "name": "uncreate",
+  "doc": "(uncreate id)\n\n\n\nExamples:\n  (play (uncreate :c))"
+ },
+ {
+  "name": "union",
+  "doc": "(union a b)  (union a b opts)\n\n\n\nExamples:\n  (union (circle) (square {:at [1 0]}) {:color :green :fill-opacity 0.6})"
+ },
+ {
+  "name": "use-format!",
+  "doc": "(use-format! fmt)\n\nBuild the next scenes for :landscape, :vertical or :square (edges, titles).\n\nExamples:\n  (use-format! :vertical)\n\nIn a script:\n  format vertical"
+ },
+ {
+  "name": "value",
+  "doc": "(value state id)\n\nRead a tracker's value from a state.\n\nExamples:\n  (value state :t)"
+ },
+ {
+  "name": "vector-arrow",
+  "doc": "(vector-arrow to)  (vector-arrow to opts)\n\nArrow from the origin to `to` (Manim's Vector).\n\nExamples:\n  (vector-arrow [2 1])\n\nIn a script:\n  vector 2, 1"
+ },
+ {
+  "name": "vertical-line",
+  "doc": "(vertical-line ax x f)  (vertical-line ax x f {:dashed})\n\nDashed line from the x axis up to the graph of f at x (Manim's get_vertical_line).\n\nExamples:\n  (vertical-line ax 2 #(* % %))\n\nIn a script:\n  plot f(x) = x\n  vertical line to f at x = 2"
+ },
+ {
+  "name": "voiceover",
+  "doc": "(voiceover opts & body)\n\nNarrate while the given steps play. See the namespace doc.\n\nExamples:\n  (voiceover \"This circle is drawn as I speak.\" (play (create :c (circle))))\n\nIn a script:\n  circle as c\n  together:\n    say \"Watch it move.\"\n    move c to 3, 0"
+ },
+ {
+  "name": "wait",
+  "doc": "(wait)  (wait secs)\n\n\n\nExamples:\n  (wait)\n\n  (wait 2.5)\n\nIn a script:\n  wait 2"
+ },
+ {
+  "name": "wait-until-bookmark",
+  "doc": "(wait-until-bookmark mark)\n\nInside a voiceover: wait until the narration reaches <bookmark mark='...'/>."
+ },
+ {
+  "name": "width",
+  "doc": "(width m)\n\n"
+ },
+ {
+  "name": "wiggle",
+  "doc": "(wiggle id)  (wiggle id {:angle :scale-by :n})\n\nA quick shake: tilt back and forth while swelling (Manim's Wiggle).\n\nExamples:\n  (play (wiggle :sq))\n\nIn a script:\n  square as s\n  wiggle s"
+ },
+ {
+  "name": "with-rate",
+  "doc": "(with-rate an r)\n\nGive one animation its own easing: (with-rate (shift :c [2 0]) :linear).\n\nExamples:\n  (play (with-rate (shift :c [3 0]) :linear))\n\nIn a script:\n  circle as c\n  move c to 3, 0 linear"
+ },
+ {
+  "name": "write",
+  "doc": "(write id)  (write id m)\n\nManim's Write. Same as `create`; reads better for text.\n\nExamples:\n  (play (write :t (text \"Hello\")))\n\nIn a script:\n  text \"Typed on\""
+ },
+ {
+  "name": "zoomed-view",
+  "doc": "(zoomed-view {:frame :display})\n\n"
+ }
+]

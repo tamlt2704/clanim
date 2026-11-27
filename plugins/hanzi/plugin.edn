@@ -1,0 +1,4 @@
+{:name        "hanzi"
+ :ns          clanim.plugin.hanzi
+ :description "Chinese characters: stroke-order writing with a brush, pictograms that morph into characters."
+ :example     demo.hanzi}

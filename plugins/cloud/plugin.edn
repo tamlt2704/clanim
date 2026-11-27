@@ -1,0 +1,4 @@
+{:name        "cloud"
+ :ns          clanim.plugin.cloud
+ :description "AWS and Kubernetes diagrams: region, VPC, EKS cluster, nodes, pods, containers, load balancers; scheduling, scaling, failures, request flow, kubectl."
+ :example     demo.cloud}

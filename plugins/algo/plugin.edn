@@ -1,0 +1,4 @@
+{:name        "algo"
+ :ns          clanim.plugin.algo
+ :description "Algorithm walkthroughs: code with the current line highlighted, variables, grids with BFS and paths."
+ :example     demo.algo}

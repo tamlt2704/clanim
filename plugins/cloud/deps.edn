@@ -1,0 +1,3 @@
+;; clanim cloud plugin (AWS and Kubernetes diagrams). Add it next to clanim:
+;;   clanim/cloud {:local/root "path/to/clanim/plugins/cloud"}
+{:paths ["src"]}

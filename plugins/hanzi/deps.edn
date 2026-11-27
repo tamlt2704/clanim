@@ -1,0 +1,5 @@
+;; clanim Chinese characters plugin. Add it next to clanim in your deps.edn:
+;;   clanim/hanzi {:local/root "path/to/clanim/plugins/hanzi"}
+;; and the stroke data:  npm install hanzi-writer-data@2.0.1
+{:paths ["src"]
+ :deps  {org.clojure/data.json {:mvn/version "2.5.0"}}}   ; read the stroke data at compile time

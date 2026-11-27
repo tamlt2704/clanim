@@ -1,0 +1,3 @@
+;; clanim algorithms plugin. Add it next to clanim (and the ds plugin for arrays):
+;;   clanim/algo {:local/root "path/to/clanim/plugins/algo"}
+{:paths ["src"]}

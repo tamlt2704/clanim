@@ -1,0 +1,3 @@
+;; clanim physics plugin. Add it next to clanim in your deps.edn:
+;;   clanim/physics {:local/root "path/to/clanim/plugins/physics"}
+{:paths ["src"]}
