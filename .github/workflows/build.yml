@@ -1,0 +1,93 @@
+# Tests, jars and the static site on every push; a GitHub Release on version tags.
+#   git tag v0.1.0 && git push --tags   -> release with clanim-0.1.0.jar, plugin jars, site zip
+name: build
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write     # create releases
+  pages: write        # deploy the docs to GitHub Pages
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - uses: DeLaGuardo/setup-clojure@13.2
+        with:
+          cli: latest
+
+      - name: Cache Clojure dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.gitlibs
+          key: deps-${{ hashFiles('deps.edn', 'plugins/*/deps.edn') }}
+
+      - run: npm ci
+
+      - name: Version
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then echo "VERSION=${GITHUB_REF#refs/tags/v}" >> "$GITHUB_ENV";
+          else echo "VERSION=0.0.0-${GITHUB_SHA::7}" >> "$GITHUB_ENV"; fi
+
+      - name: Tests
+        run: clojure -M:dev -m shadow.cljs.devtools.cli compile test
+
+      - name: Jars (library and plugins)
+        run: clojure -T:build all
+
+      - name: Static site
+        run: ./build-static.sh && (cd dist && zip -qr ../target/clanim-site-$VERSION.zip .)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clanim-${{ env.VERSION }}
+          path: |
+            target/*.jar
+            target/*.zip
+
+      - uses: actions/upload-pages-artifact@v3
+        if: startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main'
+        with:
+          path: dist
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            target/*.jar
+            target/*.zip
+          generate_release_notes: true
+
+  pages:
+    # Publishes dist/ (docs, player, playground). Enable it once in the repository:
+    # Settings > Pages > Source: GitHub Actions.
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
