@@ -1,0 +1,16 @@
+{
+  "name": "clj-three-demo",
+  "private": true,
+  "scripts": {
+    "dev": "shadow.cmd watch app",
+    "build": "shadow.cmd release app"
+  },
+  "dependencies": {
+    "hanzi-writer-data": "2.0.1",
+    "mathjax-full": "3.2.2",
+    "mp4-muxer": "5.2.2",
+    "polygon-clipping": "0.15.7",
+    "process": "0.11.10",
+    "three": "0.170.0"
+  }
+}

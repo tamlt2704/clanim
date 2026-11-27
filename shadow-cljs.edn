@@ -1,0 +1,24 @@
+{:source-paths ["src" "test"]
+ :dependencies []
+ :nrepl        {:port 7888}       ; editors connect here (also written to .shadow-cljs/nrepl.port)
+ :dev-http     {8080 "public"     ; the app
+               8081 "docs"}      ; the docs page
+ :builds
+ {:app {:target     :browser
+        :output-dir "public/js"
+        :asset-path "js"
+        ;; demo.scenes is your code; clanim.player starts the app
+        :modules    {:main {:entries [demo.scenes demo.docs demo.gallery demo.chess demo.ds demo.physics demo.geo demo.hanzi demo.cloud demo.algo demo.tutorial demo.movie demo.rubik demo.story demo.scripts] :init-fn clanim.boot/init!}}
+        :devtools   {:after-load clanim.player/reload!}}
+
+  ;; Static site (no server code): build-static.cmd -> dist/
+  :site {:target     :browser
+         :output-dir "dist/app/js"
+         :asset-path "js"
+         :modules    {:main {:entries [demo.scenes demo.docs demo.gallery demo.chess demo.ds demo.physics demo.geo demo.hanzi demo.cloud demo.algo demo.tutorial demo.movie demo.rubik demo.story demo.scripts] :init-fn clanim.boot/init!}}}
+
+  ;; Pure-logic tests in Node: shadow.cmd compile test
+  :test {:target    :node-test
+         :output-to "out/test.js"
+         :ns-regexp "-test$"
+         :autorun   true}}}

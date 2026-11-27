@@ -1,0 +1,10 @@
+node_modules/
+.shadow-cljs/
+public/js/
+.cpcache/
+.tools/
+out/
+dist/
+__pycache__/
+target/
+docker/certs/*.crt
