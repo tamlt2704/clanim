@@ -1,0 +1,5 @@
+# A channel intro: put "intro script-channel-intro" in a lesson to play it first.
+text "clanim" size 96 blue spinning as logo
+text "maths, one picture at a time" below logo size 32 fading
+wait 0.5
+hide everything quickly

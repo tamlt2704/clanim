@@ -1,0 +1,17 @@
+# The derivative is the slope of the tangent line.
+title "The slope of a curve"
+
+axes x from -1 to 5, y from -1 to 6
+plot f(x) = (x - 2)^2 / 2 + 1
+label f
+
+dot on f at x = 0.5 as p
+tangent to f at p
+say "The tangent line touches the curve at one point."
+
+move p to x = 2 over 2s
+say "At the bottom of the curve the tangent is flat. The slope is zero."
+highlight p
+
+move p to x = 4.5 over 3s
+say "Further right, the curve gets steeper, and so does the tangent."

@@ -1,0 +1,20 @@
+# Area under a curve, from rectangles to the exact area.
+title "Area under a curve"
+
+axes x from 0 to 5, y from 0 to 6
+plot f(x) = x^2 / 4 + 1
+label f
+
+rectangles under f from 1 to 4 width 0.5 as r
+say "We can estimate the area with rectangles."
+
+change r width 0.25
+change r width 0.1
+say "Thinner rectangles give a better estimate."
+
+together over 1.5s:
+  hide r
+  area under f from 1 to 4 as A
+
+formula "\int_1^4 f(x)\,dx = 8.25" at 1.8, 4.6 size 48 as answer
+box answer

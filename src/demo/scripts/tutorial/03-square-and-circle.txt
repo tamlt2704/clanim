@@ -1,0 +1,5 @@
+# Quickstart: positioning mobjects. The square goes to the right of the circle, 0.5 apart;
+# together draws both at the same time.
+together:
+  circle pink filled as circle
+  square blue filled right of circle gap 0.5 as square

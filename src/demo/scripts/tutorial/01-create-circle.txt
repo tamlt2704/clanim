@@ -1,0 +1,2 @@
+# Quickstart: animating a circle. A pink, half see-through circle is drawn on screen.
+circle pink filled as circle

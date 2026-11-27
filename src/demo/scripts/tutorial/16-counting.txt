@@ -1,0 +1,4 @@
+# Building blocks: a number counting from 0 to 100 in 4 seconds, at a steady speed.
+wait 1
+counter from 0 to 100 over 4s linear size 160
+wait 1

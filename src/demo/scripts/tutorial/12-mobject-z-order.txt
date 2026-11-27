@@ -1,0 +1,5 @@
+# Building blocks: what is drawn on top. A higher z is in front.
+triangle white fill pink at 1, 0 z 0 instantly
+square white fill yellow opaque at 0, 1 z 1 instantly
+circle green stroke 20 at -1, 0 z 2 instantly
+wait 1

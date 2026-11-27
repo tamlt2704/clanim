@@ -1,0 +1,8 @@
+# Building blocks: change colour, then move and turn at the same time.
+square white fill red opaque instantly as square
+color square white filled
+wait 1
+together:
+  move square by 0, 1
+  rotate square 60
+wait 1

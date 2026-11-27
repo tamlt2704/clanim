@@ -1,0 +1,5 @@
+# Building blocks: show a circle at once, wait, take it away at once.
+circle white instantly as circle
+wait 1
+hide circle instantly
+wait 1

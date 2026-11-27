@@ -1,0 +1,8 @@
+# Building blocks: two squares become circles. clanim lines up the shapes' points itself,
+# so both morph without a twist.
+background white
+square red at -1, 0 instantly as m1
+square blue at 1, 0 instantly as m2
+together:
+  change m1 to circle red
+  change m2 to circle blue

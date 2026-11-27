@@ -1,0 +1,15 @@
+# Data structures plugin: a weighted graph and a path through it, then a tree.
+graph A-B 4, A-C 2, B-D 5, C-E 3, C-B 1, D-F 2, E-F 6 as g at -3, 0 radius 2.2
+highlight g A
+connect g E-D 1
+weight g E-F 9
+walk g A C E D F
+highlight g F red
+
+tree as t at 4, 2.5:
+  root
+    left
+      a
+      b
+    right
+walk t root left b

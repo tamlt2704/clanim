@@ -1,0 +1,9 @@
+# Chinese plugin: the eye picture became the character 目.
+picture eye at -3.2, 0.2 as pic
+text "an eye" at -3.2, -2.2 size 32
+rotate pic 90
+change pic to 目 yellow over 1.5s
+
+write 目 at 3, 0.2 as mu
+text "mù · eye" at 3, -2.2 size 36
+highlight mu stroke 1

@@ -1,0 +1,12 @@
+# Building blocks: a path's start, end, centre, middle and corners.
+path -1,-1 1,-1 1,1 -1,1 instantly as a
+text "start = [-1.0, -1.0, 0.0]" at top-right size 24 yellow instantly as l1
+text "end = [-1.0, 1.0, 0.0]" below l1 size 24 red instantly as l2
+text "center = [0.0, 0.0, 0.0]" below l2 size 24 blue instantly
+dot at -1, -1 radius 0.16 yellow instantly       # start
+dot at -1, 1 radius 0.16 red instantly           # end
+dot at 0, 1 radius 0.16 #C9E2AE instantly        # top
+dot at 0, -1 radius 0.16 #5E8C46 instantly       # bottom
+dot at 0, 0 radius 0.16 blue instantly           # centre
+dot at 1, 0 radius 0.16 orange instantly         # half way along the path
+wait 1

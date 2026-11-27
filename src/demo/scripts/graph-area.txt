@@ -1,0 +1,11 @@
+# Port of Manim's GraphAreaPlot.
+axes x from 0 to 5, y from 0 to 6
+plot f(x) = 4x - x^2 from 0 to 4 blue
+plot g(x) = 0.8x^2 - 3x + 4 from 0 to 4 green
+
+together:
+  vertical line to f at x = 2
+  vertical line to f at x = 3
+rectangles under f from 0.3 to 0.6 width 0.03
+area between g and f from 2 to 3 grey
+wait 1

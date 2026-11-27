@@ -1,0 +1,5 @@
+# Building blocks: a thick green outline, a solid yellow fill, a half pink fill.
+circle green stroke 20 at -1, 0 instantly
+square white fill yellow opaque at 0, 1 instantly
+triangle white fill pink at 1, 0 instantly
+wait 1

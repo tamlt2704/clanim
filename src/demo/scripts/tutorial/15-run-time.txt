@@ -1,0 +1,4 @@
+# Building blocks: this move takes 3 seconds.
+square white instantly as square
+move square by 0, 1 over 3s
+wait 1

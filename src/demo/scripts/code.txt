@@ -1,0 +1,11 @@
+# A code block, written on, then explained.
+title "Recursion"
+
+code python at 0, 0.3 as fact:
+  def factorial(n):
+      if n <= 1:          # the base case
+          return 1
+      return n * factorial(n - 1)
+
+text "factorial calls itself with a smaller n" below fact size 30
+box fact

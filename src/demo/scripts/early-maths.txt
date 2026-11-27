@@ -1,0 +1,20 @@
+# Early maths: a number line, fractions and a bar chart.
+title "3 + 2 = 5"
+number line from 0 to 10
+dot at 3, 0 yellow radius 0.15 as d
+label d "3" above
+move d to 5, 0 over 1.5s
+flash d
+clear
+
+fraction 1/4 as pie at -3.5, 0
+fraction 1/4 bar as bar at 3, 0
+change pie to 3/4
+change bar to 3/4
+label pie "\frac{3}{4}" below
+wait 1
+clear
+
+title "Favourite fruit"
+bar chart apples 3, pears 5, plums 2 as fruit
+change fruit to apples 6, pears 4, plums 7

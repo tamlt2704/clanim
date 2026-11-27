@@ -1,0 +1,5 @@
+# Building blocks: some animations show things, some move them, some remove them.
+square white fading as square
+rotate square 45
+hide square
+wait 1

@@ -1,0 +1,49 @@
+# A one-minute film made with clanim: render it with
+#   node render.mjs src/demo/scripts/movie.txt --url http://localhost:8080/index.html
+intro script-channel-intro
+outro script-channel-outro
+watermark "made with clanim"
+
+title "What can clanim do?"
+say "Animations, written in a few lines of text."
+wait 0.5
+
+# 1. maths
+axes x from -1 to 5, y from -1 to 6
+plot f(x) = (x - 2)^2 / 2 + 1
+label f
+dot on f at x = 0.5 as p
+tangent to f at p
+together:
+  say "A tangent slides along a curve."
+  move p to x = 4.5
+clear
+
+# 2. shapes
+title "Shapes that change"
+circle radius 1.5 blue filled as s
+change s to square size 3 green filled
+change s to star size 3.4 gold filled
+change s to heart size 3.4 red filled
+together:
+  scale s 0.6
+  move s to -4, 0
+formula "e^{i\pi} + 1 = 0" at 2, 0 size 80 as eq
+change eq to "a^2 + b^2 = c^2"
+clear
+
+# 3. Chinese
+title "Chinese characters"
+picture eye at -3.2, 0.2 as pic
+rotate pic 90
+change pic to 目 yellow over 1.5s
+write 目 at 3, 0.2 as mu
+pinyin "mù" below mu
+say "The eye became the character mu."
+clear
+
+# 4. algorithms
+title "Algorithms, step by step"
+array 5 2 8 1 4 as a at 0, 0.5
+sort a quickly
+wait 1

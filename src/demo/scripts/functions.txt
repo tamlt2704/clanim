@@ -1,0 +1,14 @@
+# One graph, changing its formula.
+title "Changing the function"
+
+axes x from -3 to 3, y from -2 to 4
+plot f(x) = x^2
+label f
+
+change f to f(x) = x^2 / 3
+change f to f(x) = x^3 / 3
+change f to f(x) = 2 sin(x) + 1 over 2s
+
+plot g(x) = |x| - 1 red
+label g
+wait 1

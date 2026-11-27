@@ -1,0 +1,19 @@
+# Groups and layout: several shapes move as one, then line up in a row.
+circle radius 0.6 teal as a
+square size 1.1 teal as b
+triangle size 1.4 teal as c
+arrange a, b and c in a row gap 0.6
+group a, b and c as shapes
+
+together:
+  move shapes by 0, 1.5
+  rotate shapes 45
+together:
+  color shapes orange
+  scale shapes 1.4
+together:
+  move shapes by 0, -1.5
+  rotate shapes -45
+
+box shapes
+brace shapes below "a group of three"

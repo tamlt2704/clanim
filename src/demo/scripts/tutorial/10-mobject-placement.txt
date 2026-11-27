@@ -1,0 +1,6 @@
+# Building blocks: placing mobjects.
+circle white at -2, 0 instantly as circle        # two units left of the centre
+square white left of circle instantly as square   # to the left of the circle
+triangle white instantly as triangle
+align triangle left with circle instantly         # their left edges in line
+wait 1

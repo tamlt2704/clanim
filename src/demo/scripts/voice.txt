@@ -1,0 +1,11 @@
+# Narration: animations start on the [bracketed] words.
+formula "x^2" at -2, 0.5 size 96 as sq
+
+say "The derivative of [x squared] is [two x].":
+  highlight sq
+  formula "2x" at 2, 0.5 size 96 as d
+
+together:
+  say "Now we clear the board, and draw a circle."
+  hide sq and d
+circle radius 1.5 blue filled

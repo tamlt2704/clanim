@@ -1,0 +1,12 @@
+# Quickstart: Transform vs ReplacementTransform.
+# change: "a" takes each new shape and keeps its name.
+circle white as a instantly
+change a to square white
+change a to triangle white
+hide a
+wait 0.5
+# replace: "a" becomes "b", then "b" becomes "c" (the old name is gone).
+circle white as a instantly
+replace a with square white as b
+replace b with triangle white as c
+hide c

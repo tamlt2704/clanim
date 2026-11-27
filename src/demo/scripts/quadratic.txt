@@ -1,0 +1,21 @@
+# Solve a quadratic, and see the answer on the graph.
+title "Solving x² - 5x + 6 = 0"
+
+formula "x^2 - 5x + 6 = 0" as eq
+wait 1
+change eq to "(x - 2)(x - 3) = 0"
+change eq to "x = 2 \quad \text{or} \quad x = 3"
+
+together:
+  hide title
+  move eq to top
+  scale eq 0.7
+
+axes x from -1 to 5, y from -1 to 4 plain
+plot f(x) = x^2 - 5x + 6
+dot at 2, 0 yellow radius 0.12 as r1
+dot at 3, 0 yellow radius 0.12 as r2
+label r1 "2" below
+label r2 "3" below
+say "The graph crosses zero at x equals two and x equals three."
+flash r1 and r2

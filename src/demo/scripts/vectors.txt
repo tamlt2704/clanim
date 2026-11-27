@@ -1,0 +1,15 @@
+# Adding two vectors tip to tail.
+title "Adding vectors"
+
+grid
+vector 3, 1 as a
+label a "\vec a" below
+vector 1, 2 green as b
+label b "\vec b" left
+
+together:
+  move b by 3, 1
+  move b-label by 3, 1
+arrow from 0,0 to 4,3 red as sum
+label sum "\vec a + \vec b" left
+highlight sum

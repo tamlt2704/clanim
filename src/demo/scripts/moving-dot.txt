@@ -1,0 +1,10 @@
+# A dot travels around a circle and along a line, leaving a trail.
+circle radius 1.5 at -3, 0 as ring
+line from 1, -1.5 to 5, 1.5 as track
+dot at -1.5, 0 yellow radius 0.12 as d
+trace d
+
+move d along ring over 3s linear
+move d to 1, -1.5
+move d along track over 2s
+flash d

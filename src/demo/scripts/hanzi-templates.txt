@@ -1,0 +1,19 @@
+# Chinese lesson templates: tones, stroke numbers, compare, radical, write along, quiz.
+write 山 at -3, 0.3 as shan
+pinyin "shān" below shan
+count strokes of shan
+wait 1
+clear
+
+compare 日 and 目
+wait 1
+clear
+
+radical 好
+wait 1
+clear
+
+write along 人
+clear
+
+quiz 木

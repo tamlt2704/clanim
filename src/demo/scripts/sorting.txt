@@ -1,0 +1,10 @@
+# Data structures plugin: an array sorted step by step, then a stack.
+title "Bubble sort"
+array 5 2 8 1 4 as a at 0, 1
+pointer j on a at 0
+move j to 2
+sort a
+
+stack 3 7 as s at -4, -3
+push 9 onto s
+pop s

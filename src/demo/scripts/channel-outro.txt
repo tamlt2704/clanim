@@ -1,0 +1,4 @@
+# A channel outro: "outro script-channel-outro".
+text "Thanks for watching" size 60 as thanks
+text "subscribe for the next one" below thanks size 32 yellow fading
+wait 1

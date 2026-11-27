@@ -1,0 +1,5 @@
+# Quickstart: one shape after another.
+circle white as a instantly
+wait 1
+change a to square white
+change a to triangle white

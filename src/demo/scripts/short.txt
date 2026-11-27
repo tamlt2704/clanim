@@ -1,0 +1,9 @@
+# A vertical video (9:16) for YouTube Shorts or phones.
+format vertical
+title "One fact"
+
+formula "e^{i\pi} + 1 = 0" at 0, 2 size 72 as eq
+text "Euler's identity" below eq size 36
+circle radius 1.8 blue at 0, -2.5 as c
+say "Five famous numbers in one line."
+box eq

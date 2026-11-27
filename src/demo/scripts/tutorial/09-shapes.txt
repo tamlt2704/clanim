@@ -1,0 +1,5 @@
+# Building blocks: shapes, moved one unit left, up and right.
+circle white at -1, 0 instantly
+square white at 0, 1 instantly
+triangle white at 1, 0 instantly
+wait 1

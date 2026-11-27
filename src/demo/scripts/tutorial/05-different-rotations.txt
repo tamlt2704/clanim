@@ -1,0 +1,8 @@
+# Quickstart: two squares turning half way round, at the same time, for 2 seconds.
+together:
+  square blue filled at -2, 0 as left
+  square green filled at 2, 0 as right
+together over 2s:
+  rotate left 180
+  rotate right 180
+wait 1

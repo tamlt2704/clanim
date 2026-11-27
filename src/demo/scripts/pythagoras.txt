@@ -1,0 +1,18 @@
+# A right triangle and the formula a² + b² = c².
+title "Pythagoras"
+
+grid
+polygon 0,0 4,0 4,3 filled as tri
+brace tri below "a = 4"
+brace tri right "b = 3"
+wait 1
+
+formula "a^2 + b^2 = c^2" at -4, 2 as eq
+say "In a right triangle, a squared plus b squared equals c squared."
+
+change eq to "4^2 + 3^2 = c^2"
+change eq to "25 = c^2"
+change eq to "c = 5"
+box eq
+
+at 20s: hide everything

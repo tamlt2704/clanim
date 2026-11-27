@@ -1,0 +1,5 @@
+# Building blocks: a square becomes a tilted rectangle, on a white background.
+background white
+square red instantly as m
+change m to rectangle red
+rotate m 11

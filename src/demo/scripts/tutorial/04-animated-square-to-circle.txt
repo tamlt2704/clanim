@@ -1,0 +1,5 @@
+# Quickstart: .animate. In a script every change is an animation already.
+square as square
+rotate square 45
+change square to circle white
+color square pink filled

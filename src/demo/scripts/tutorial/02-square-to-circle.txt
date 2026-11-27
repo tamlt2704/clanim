@@ -1,0 +1,6 @@
+# Quickstart: transforming a square into a circle. The square is turned 45 degrees
+# (instantly, before you see it), drawn, then changed into a pink circle.
+square as square
+rotate square 45 instantly
+change square to circle pink filled
+hide square

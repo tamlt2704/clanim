@@ -1,0 +1,18 @@
+# Port of the "shapes" example: one shape turning into others.
+title "Shapes"
+
+circle radius 1.5 blue filled as c
+change c to triangle size 3.6 orange filled
+change c to star size 3.6 gold filled
+
+together over 1.5s:
+  move c by -3.5, 0
+  rotate c 90
+  square size 2 pink filled at 3.5, 0 fading as p
+
+highlight p
+together:
+  color c teal
+  scale p 0.6
+wait 0.5
+hide everything
